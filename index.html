@@ -1,107 +1,850 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marathon 3h50 Tracker</title>
-    <style>
-        :root { --bg-color: #0c0c0e; --card-bg: #16161a; --card-done: #121e15; --text-color: #ffffff; --text-muted: #7e7e86; --orange: #ff6b00; --green: #2ecc71; --border: #232329; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-        header { background-color: var(--card-bg); padding: 18px; text-align: center; font-weight: 800; border-bottom: 1px solid var(--border); font-size: 1.1rem; color: var(--orange); }
-        .nav-tabs { display: flex; background-color: var(--card-bg); border-bottom: 1px solid var(--border); }
-        .tab-btn { flex: 1; padding: 15px; background: none; border: none; color: var(--text-muted); font-weight: 700; font-size: 0.9rem; cursor: pointer; }
-        .tab-btn.active { color: var(--orange); border-bottom: 3px solid var(--orange); }
-        .content-container { flex: 1; overflow: hidden; position: relative; }
-        .page { display: none; height: 100%; overflow-y: auto; padding: 15px; box-sizing: border-box; }
-        .page.active { display: block; }
-        .timeline-scroll { padding-bottom: 120px; display: flex; flex-direction: column; }
-        .section-title { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin: 20px 0 10px 0; font-weight: 700; }
-        .card { background-color: var(--card-bg); border-radius: 14px; padding: 16px; margin-bottom: 12px; border: 1.5px solid var(--border); position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-        .card.pending { border-color: var(--orange); }
-        .card.done { background-color: var(--card-done); border-color: rgba(46, 204, 113, 0.3); }
-        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .card-type { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 6px; }
-        .card.pending .card-type { color: var(--orange); }
-        .card.done .card-type { color: var(--green); }
-        .card-week { font-size: 0.75rem; color: var(--text-muted); background: #222227; padding: 3px 10px; border-radius: 20px; }
-        .card-details { font-size: 0.9rem; color: #d1d1d6; display: flex; flex-direction: column; gap: 4px; }
-        .joker-bar { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, #0c0c0e 80%, transparent); padding: 20px 15px; display: flex; gap: 10px; }
-        .joker-btn { flex: 1; background-color: #1c1c24; border: 1px solid var(--border); color: var(--text-color); padding: 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.8rem; }
-        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.85); align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
-        .modal-content { background-color: var(--card-bg); border-radius: 20px; padding: 24px; width: 100%; max-width: 380px; border: 1px solid var(--border); }
-        .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
-        .form-group input { width: 100%; padding: 12px; background-color: #1c1c24; border: 1px solid var(--border); color: white; border-radius: 10px; box-sizing: border-box; font-size: 1rem; }
-        .modal-actions { display: flex; gap: 10px; margin-top: 24px; }
-        .btn { flex: 1; padding: 14px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
-        .btn-cancel { background-color: #2c2c35; color: white; }
-        .btn-submit { background-color: var(--green); color: white; }
-        .btn-delete { background-color: #e74c3c; color: white; }
-        .advice-box { background: linear-gradient(135deg, #2c1a04, #16161a); border: 1px dashed var(--orange); border-radius: 14px; padding: 16px; margin-bottom: 24px; }
-        .advice-title { color: var(--orange); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 6px; }
-        .nutri-item { background-color: var(--card-bg); border-radius: 14px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); }
-        .criteria-label { font-size: 0.8rem; color: var(--text-muted); display: flex; justify-content: space-between; margin-top: 12px; font-weight: 600; }
-        .radio-group { display: flex; gap: 6px; margin-top: 6px; }
-        .radio-btn { flex: 1; background-color: #1c1c24; border: 1px solid var(--border); color: var(--text-muted); padding: 8px; font-size: 0.75rem; text-align: center; border-radius: 6px; cursor: pointer; }
-        .radio-btn.active { background-color: var(--orange); color: white; border-color: var(--orange); }
-        .text-input-box { width: 100%; padding: 12px; background-color: #1c1c24; border: 1px solid var(--border); color: white; border-radius: 10px; box-sizing: border-box; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#16181f">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+  <title>Marathon & Trail Training App</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='orange'/></svg>">
+  <style>
+  /* ---- RESET ---- */
+  html, body {
+    margin: 0; padding: 0;
+    font-family: "Segoe UI", "Roboto", Arial, sans-serif;
+    height:100%; min-height:100vh;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .2s, color .2s;
+  }
+  body.dark { --bg: #16181f; --text: #f8f8f8; --card: #22232a; --card2: #1a1c21; --accent: #ff6c20; --accent2: #2fda90; --shadow: rgba(255,108,32,0.4); }
+  body.light { --bg: #fafbfc; --text: #16181f; --card: #fff; --card2: #f0f0f0; --accent: #ff6c20; --accent2: #2fda90; --shadow: rgba(47,218,144,0.18);}
+  ::selection { background: var(--accent2); color: var(--text);}
+  /* ---- GENERAL ---- */
+  #app {min-height:100vh; display:flex; flex-direction:column;}
+  .header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 18px 10px 18px; font-size: 1.2em;
+    background: var(--card2); box-shadow:0 1px 2px rgba(0,0,0,0.05);
+    border-bottom: 2px solid var(--accent2);
+  }
+  .header-title {font-weight:700;}
+  .tab-bar {
+    display:flex; gap:18px; margin-right:12px;
+  }
+  .tab-btn {
+    background:none; border:none; outline:none; color:var(--accent); font-size:1.25em; cursor:pointer;
+    padding: 3px 10px;
+    transition: color .18s;
+  }
+  .tab-btn.active { color: var(--accent2); font-weight:700; border-bottom:2px solid var(--accent2);}
+  .theme-switch {
+    background:none;border:none;cursor:pointer;font-size:1em;
+    margin-left:12px;
+    color: var(--accent2);
+  }
+  /* ---- TIMELINE ---- */
+  .timeline-container {
+    flex:1; overflow-y:auto; display:flex; flex-direction:column;
+    scroll-behavior:smooth; 
+    padding: 0 0 72px 0;
+  }
+  .timeline-list {padding:0 18px;}
+  .session-card {
+    position:relative;
+    background: var(--card);
+    border-radius: 18px;
+    margin: 16px 0;
+    box-shadow: 0 4px 16px var(--shadow), 0 1px 8px rgba(0,0,0,0.07);
+    padding:18px 18px 10px 18px;
+    display:flex; align-items:flex-start; gap:16px;
+    border-left: 6px solid var(--accent);
+    cursor:pointer; user-select:none;
+    transition:box-shadow .2s, border .2s, background .2s;
+  }
+  .session-card.valid { border-left: 6px solid var(--accent2); background: var(--card2);}
+  .session-card.deleting { opacity:0.55; pointer-events:none;}
+  .card-details {flex:1;}
+  .session-type { font-weight:700; font-size:1.1em;}
+  .session-info {font-size:.94em; color: var(--accent2);}
+  .session-meta {font-size:.93em; color: #868686;}
+  .session-actions {margin-top:9px;}
+  .session-date {font-size:.92em; color:#9a9a9a;}
+  .session-icon {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    margin-right:10px; font-size:1.35em; color:#fff;
+    box-shadow: 0 1px 6px var(--accent2);
+  }
+  .session-card.valid .session-icon {background:var(--accent2);}
+  .session-card .delete-btn {
+    position:absolute; right:10px; top:10px;
+    background:none; border:none; color:#C94F35;
+    font-size:1.4em; cursor:pointer; opacity:0.8;
+    z-index:10;
+  }
+  /* --- MODAL --- */
+  .modal-backdrop {
+    position:fixed;top:0;left:0;width:100vw;height:100vh;
+    background:rgba(0,0,0,0.43);z-index:10000;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .modal-window {
+    background:var(--card);border-radius:18px;padding:28px 18px 18px 18px;min-width:290px;max-width:90vw;
+    box-shadow:0 6px 32px rgba(68,68,68,0.19);
+    display:flex;flex-direction:column;gap:18px;
+    position: relative;
+    animation: modalOpen .22s;
+  }
+  @keyframes modalOpen {from{transform:scale(0.85);}to{transform:scale(1);}}
+  .modal-title {font-weight:700;font-size:1.22em;}
+  .modal-form {display:flex;flex-direction:column;gap:18px;}
+  .modal-field {
+    display:flex;align-items:center;gap:14px;
+    font-size:1em;
+  }
+  .modal-field input, .modal-field select {
+    flex:1;
+    border:1.5px solid var(--accent2);
+    border-radius:9px;
+    padding:7px;
+    font-size:1em;background:var(--card2);color:var(--text);
+    outline:none;
+    transition:border .18s,background .2s;
+  }
+  .modal-field input[readonly], .modal-field input[disabled] {background: var(--card2); opacity:0.77;}
+  .modal-actions {display:flex; gap:16px;}
+  .modal-btn {border:none; border-radius:8px; padding:8px 18px; font-weight:700; font-size:1em; cursor:pointer; background:var(--accent); color:#fff; transition:background .18s;}
+  .modal-btn.cancel {background:#7a7a7a;}
+  .modal-btn.delete {background:#C94F35;}
+  .modal-btn.joker {background: var(--accent2);color:#16181f;}
+  /* ---- JOKERS ---- */
+  .joker-bar {
+    position: fixed; bottom:0;left:0;right:0;
+    background:var(--card2);z-index:20;
+    display:flex; justify-content:center; gap:26px;
+    padding:16px 0; border-top:2px solid var(--accent);
+    box-shadow:0 -2px 8px rgba(0,0,0,0.09);
+  }
+  .joker-btn {
+    border-radius:16px;border:none;background:var(--accent2);padding:8px 14px;cursor:pointer;
+    font-weight:700;font-size:1.1em;color:#16181f;
+    display:flex; align-items:center; gap:7px;
+    box-shadow:0 2px 8px var(--shadow);
+    transition:background .18s;
+  }
+  .joker-btn:hover {background:var(--accent);}
+  /* ---- NUTRITION ---- */
+  .nutrition-page {padding:18px 12px 72px 12px;}
+  .nutri-banner {
+    background:var(--card); border-radius:14px; padding:22px 16px; margin-bottom: 16px;
+    font-size:1.18em; color: var(--accent2); font-weight:700;
+    box-shadow: 0 2px 12px var(--shadow);
+    display:flex; align-items:center; gap:10px;
+  }
+  .nutri-ing-list {margin-top:6px;}
+  .nutri-ingr-card {
+    display:flex;align-items:center;justify-content:space-between;gap:13px;
+    background:var(--card2);padding:12px 11px;margin: 8px 0;
+    border-radius:14px;
+    box-shadow: 0 1px 6px var(--shadow);
+    font-size:1.01em;
+  }
+  .nutri-ingr-name {font-weight:700;}
+  .star-rating {display:flex; gap:2px;}
+  .star {color:var(--accent); font-size:1.25em; cursor:pointer; transition:color .14s;}
+  .star.selected { color: var(--accent2); }
+  .edit-rating-btn {background:none;border:none;color:var(--accent2); cursor:pointer; margin-left:7px;}
+  .nutri-eval-modal .modal-window {min-width: 290px;}
+  .nutri-eval-section {padding-top:8px;}
+  .eval-field {margin-bottom:12px;}
+  .eval-label {font-weight:700;}
+  .eval-slider-group {display:flex;align-items:center;gap:7px;}
+  .eval-slider {flex:1;margin-right:6px;}
+  .eval-slider::-webkit-slider-thumb { background: var(--accent2);}
+  .nutri-add-card {background:var(--card);border-radius:14px;padding:14px 10px; margin:10px 0 0 0;box-shadow:0 1px 4px var(--shadow);}
+  .nutri-add-input {border:1.5px solid var(--accent2);border-radius:8px;padding:6px;font-size:1em;width:calc(100% - 11px);}
+  .nutri-add-btn {background:var(--accent2);border:none;border-radius:8px;color:#1a1c21;padding:7px 18px;font-weight:700;cursor:pointer;margin-top:8px;}
+  /* ---- SCROLL ---- */
+  .timeline-container::-webkit-scrollbar, .nutrition-page::-webkit-scrollbar {width:0;}
+  /* ---- RESPONSIVE ---- */
+  @media (max-width:600px){
+    .header {padding:12px 8px 6px 8px; font-size:.98em;}
+    .timeline-list {padding:0 6px;}
+    .modal-window {min-width:97vw;}
+  }
+  /* --- ANIM --- */
+  .star {opacity:0.85;}
+  .star:hover {color:var(--accent);}
+  .nutri-ingr-card{transition:background .14s;}
+  .nutri-ingr-card:hover{background:var(--accent);}
+  .nutri-ingr-card .nutri-ingr-name{color:var(--accent2);}
+  /* --- SCROLL SNAP --- */
+  .timeline-list {scroll-snap-type:y mandatory;}
+  .session-card {scroll-snap-align:start;}
+  /* --- HIDE ON DESKTOP JOKERS --- */
+  @media(min-width:800px){ .joker-bar{max-width:540px;margin:auto;left:0;right:0;} }
+  </style>
 </head>
-<body>
-    <header>🏃‍♂️ PREPA MARATHON 3H50</header>
-    <div class="nav-tabs">
-        <button class="tab-btn active" onclick="switchTab('entrainement')">Entraînement</button>
-        <button class="tab-btn" onclick="switchTab('nutrition')">Conseils & Nutrition</button>
-    </div>
-    <div class="content-container">
-        <div id="page-entrainement" class="page active">
-            <div class="timeline-scroll" id="timeline"></div>
-            <div class="joker-bar">
-                <button class="joker-btn" onclick="openJoker('Vélo')">🚴‍♂️ + Joker Vélo</button>
-                <button class="joker-btn" onclick="openJoker('Trail')">⛰️ + Joker Trail</button>
-                <button class="joker-btn" onclick="openJoker('Rando')">🥾 + Joker Rando</button>
-            </div>
-        </div>
-        <div id="page-nutrition" class="page">
-            <div class="advice-box"><div class="advice-title">💡 Conseil du jour</div><div id="advice-text">Chargement...</div></div>
-            <div class="section-title">Évaluation ingrédients</div>
-            <div id="nutrition-list"></div>
-            <div class="section-title">Tester un ingrédient</div>
-            <div class="nutri-item">
-                <input type="text" id="new-ingredient-name" class="text-input-box" placeholder="Nom (ex: Banane, Miel...)">
-                <button class="btn btn-submit" style="width:100%; margin-top:12px;" onclick="addNewIngredient()">Ajouter au protocole</button>
-            </div>
-        </div>
-    </div>
-    <div class="modal" id="validation-modal">
-        <div class="modal-content">
-            <div id="modal-title" style="font-weight:800; font-size:1.1rem; margin-bottom:18px; color:var(--orange);">Valider la séance</div>
-            <input type="hidden" id="modal-session-id"><input type="hidden" id="modal-session-is-joker">
-            <div class="form-group" id="joker-type-group" style="display:none;"><label>Activité</label><input type="text" id="modal-joker-type" readonly></div>
-            <div class="form-group"><label>Date de réalisation</label><input type="date" id="form-date"></div>
-            <div class="form-group"><label>Distance (km)</label><input type="number" step="0.01" id="form-distance" oninput="calculateFields('distance')"></div>
-            <div class="form-group"><label>Allure (ex: 5.27)</label><input type="number" step="0.01" id="form-allure" oninput="calculateFields('allure')"></div>
-            <div class="form-group"><label>Temps (Minutes)</label><input type="number" step="0.1" id="form-temps" oninput="calculateFields('temps')"></div>
-            <div class="modal-actions">
-                <button class="btn btn-cancel" onclick="closeModal()">Annuler</button>
-                <button class="btn btn-delete" id="btn-delete-session" onclick="deleteSession()">Supprimer</button>
-                <button class="btn btn-submit" onclick="submitSession()">Valider ✔</button>
-            </div>
-        </div>
-    </div>
-    <script>
-        const initialSessions = []; let idCounter = 1;
-        for(let w=1; w<=22; w++) {
-            let isRecup = (w % 4 === 0); let d = 14 + ((w-1) * 1.5);
-            if (isRecup) d = Math.round(d * 0.7); if (d > 28) d = 28;
-            initialSessions.push({ id: idCounter++, week: w, type: "Route (Vitesse)", distPrevue: 10, allurePrevue: "5:35", tempsPrevu: 56, status: "pending" });
-            initialSessions.push({ id: idCounter++, week: w, type: "Footing Récupération", distPrevue: 7, allurePrevue: "6:20", tempsPrevu: 45, status: "pending" });
-            initialSessions.push({ id: idCounter++, week: w, type: w % 2 === 0 ? "Forêt / Trail" : "Route (Sortie Longue)", distPrevue: Math.round(d), allurePrevue: "6:00", tempsPrevu: Math.round(d*6), status: "pending" });
+<body class="dark">
+  <div id="app"><!-- render is JS --></div>
+  <script>
+  // ======= DATA GENERATION =======
+  // --- Plan d'entraînement automatique (de fin mai à fin octobre 2026) ---
+  function generatePlan(){
+    const startDate = new Date("2026-05-25"); // fin mai
+    const weeks = [];
+    let weekKmLong = 14.0; // sortie longue initiale
+    for(let i=0; i<22; i++){
+      // semaine de récupération? (chaque 4)
+      const recovery = ((i+1)%4===0);
+      let sorties = [];
+      // Séances 1
+      // Allure évolutive
+      let allure = "5:40";
+      if(i>=5 && i<13) allure="5:35"; // juillet
+      if(i>=13 && i<18) allure="5:27"; // août-septembre
+      if(i>=18) allure="5:27"; // oct avant marathon
+      sorties.push({
+        id:`w${i+1}s1`,
+        semaine: i+1,
+        type:"Route",
+        distance_prevue: 10+(Math.random()*1),
+        allure_prevue: allure,
+        temps_prevu: null,
+        statut:"en_attente",
+        date_realisee:null,
+        distance_reelle:null,
+        allure_reelle:null,
+        temps_reels:null,
+        date:datePlusDays(startDate,i*7+1)
+      });
+      // Séances 2
+      sorties.push({
+        id:`w${i+1}s2`,
+        semaine: i+1,
+        type:"Récupération",
+        distance_prevue: null,
+        allure_prevue: "6:20",
+        temps_prevu: 45,
+        statut:"en_attente",
+        date_realisee:null,
+        distance_reelle:null,
+        allure_reelle:null,
+        temps_reels:null,
+        date:datePlusDays(startDate,i*7+3)
+      });
+      // Séance Longue
+      let typeLongue = ((i%2===0)?"Route":"Forêt");
+      let kmLong = weekKmLong;
+      if(recovery) kmLong = Math.round(weekKmLong*0.7*10)/10; // -30%
+      let allureLong = (typeLongue==="Route") ? "6:00" : "libre";
+      let tempsLong = null;
+      if(typeLongue==="Forêt") tempsLong = Math.round((kmLong*8.5)/1.1); // estimation (trail)
+      sorties.push({
+        id:`w${i+1}s3`,
+        semaine: i+1,
+        type:typeLongue,
+        distance_prevue: kmLong,
+        allure_prevue: allureLong,
+        temps_prevu: (typeLongue==="Forêt"?tempsLong:null),
+        statut:"en_attente",
+        date_realisee:null,
+        distance_reelle:null,
+        allure_reelle:null,
+        temps_reels:null,
+        date:datePlusDays(startDate,i*7+6)
+      });
+      // Maj sortie longue
+      if(!recovery) weekKmLong+=1.5;
+      weeks.push({semaine:i+1, sorties});
+    }
+    return weeks.flatMap(w=>w.sorties);
+  }
+  function datePlusDays(d,nb){
+    const d2=new Date(d); d2.setDate(d2.getDate()+nb);
+    return d2.toISOString().slice(0,10);
+  }
+  // --- Conseils nutrition ---
+  const nutriTips = [
+    "Boisson maison : 1L d'eau + 4 cuillères de sirop d'érable + 1 pincée de sel pour le sodium.",
+    "Évitez les noix et amandes pendant la course, leur gras ralentit fortement la digestion.",
+    "Une gourde de compote pour enfants apporte environ 20-30g de glucides, idéal pour 45 min d'effort.",
+    "2 dattes Medjool apportent autant d'énergie immédiate qu'un gel de trail industriel.",
+    "Buvez 2 à 3 gorgées d'eau toutes les 15 à 20 minutes, n'attendez jamais d'avoir soif.",
+    "Une grosse journée de randonnée remplace parfaitement votre sortie longue de course du week-end.",
+    "Utilisez une petite fiole souple de 150ml pour votre sirop d'érable afin de garder votre grand sac propre.",
+    "Le sirop d'érable contient naturellement du potassium et du magnésium pour prévenir les crampes.",
+    "Testez toujours vos repas et collations lors des sorties longues du dimanche, jamais le jour J.",
+    "Après la course, mangez une poignée d'amandes pour aider à réparer les micro-lésions musculaires."
+  ];
+  // --- Liste ingrédients nutritionnels
+  const defaultIngredients = [
+    {name:"Compote", img:"🍏"},
+    {name:"Sirop d'Érable", img:"🍯"},
+    {name:"Dattes", img:"🍪"},
+    {name:"Abricots secs", img:"🟠"}
+  ];
+  // ======= LOCAL STORAGE LOGIC =======
+  function lsGet(key){
+    try{return JSON.parse(localStorage.getItem(key));}catch(e){return null;}
+  }
+  function lsSet(key,data){ localStorage.setItem(key,JSON.stringify(data)); }
+  function lsRemove(key){ localStorage.removeItem(key);}
+  // --- Load or Generate Plan if not yet ---
+  function getPlan(){
+    let plan=lsGet("plan");
+    if(!plan){
+      plan=generatePlan();
+      lsSet("plan",plan);
+    }
+    return plan;
+  }
+  // --- Ingredients with ratings ---
+  function getIngredients(){
+    let ingr=lsGet("ingredients");
+    if(!ingr){
+      ingr=defaultIngredients.map(obj=>({...obj,rating:3,eval:{manger:3,digerer:3,energie:3}}));
+      lsSet("ingredients",ingr);
+    }
+    return ingr;
+  }
+  // --- Add new ingredient
+  function addIngredient(name){
+    let ingr=getIngredients();
+    let idx=ingr.findIndex(i=>i.name.toLowerCase()===name.toLowerCase());
+    if(idx>-1)return false;
+    ingr.push({name,img:"🍏",rating:3,eval:{manger:3,digerer:3,energie:3}});
+    lsSet("ingredients",ingr);
+    return true;
+  }
+  // --- Update ingredient evaluation
+  function updateIngredientEval(name,eval){
+    let ingr=getIngredients();
+    let idx=ingr.findIndex(i=>i.name===name);
+    if(idx<0)return false;
+    ingr[idx].eval = eval;
+    ingr[idx].rating = Math.round((eval.manger+eval.digerer+eval.energie)/3);
+    lsSet("ingredients",ingr);
+    return true;
+  }
+  // --- Delete ingredient ---
+  function deleteIngredient(name){
+    let ingr=getIngredients();
+    ingr=ingr.filter(i=>i.name!==name);
+    lsSet("ingredients",ingr);
+    return true;
+  }
+  // ======= MAIN APP LOGIC =======
+  let state={
+    plan: getPlan(),
+    ingredients: getIngredients(),
+    // "timeline" rendered states
+    tab: "timeline", // or "nutrition"
+    modal:null,
+    // timeline scroll position
+    theme: lsGet("theme")||"dark",
+    adviceIdx: Math.floor(Math.random()*nutriTips.length),
+    nutriAddVal:"",
+  };
+  // Apply theme immediately
+  document.body.className=state.theme;
+  // ========== ICONS =============
+  const typeIcon = {
+    "Route":"🏃‍♂️",
+    "Forêt":"🌲",
+    "Vélo":"🚴‍♂️",
+    "Randonnée":"🥾",
+    "Récupération":"💤",
+    "Joker Trail":"🌲",
+    "Joker Vélo":"🚴‍♂️",
+    "Joker Rando":"🥾"
+  };
+  // ======== TIMELINE (Flux Chronologique) =======
+  // --- Sessions : "valid" (vert) vs "en_attente" (orange)
+  function getSessions(){
+    // Sort all by (valid: date_realisee), else date
+    let valid=[],attente=[];
+    for(const sess of state.plan){
+      if(sess.statut==="valide"){
+        valid.push(sess);
+      }else{
+        attente.push(sess);
+      }
+    }
+    valid.sort((a,b)=>new Date(a.date_realisee)-new Date(b.date_realisee));
+    attente.sort((a,b)=>new Date(a.date)-new Date(b.date));
+    return {valid,attente};
+  }
+  // -- Find next session (first orange)
+  function getNextSession(){
+      const {attente}=getSessions();
+      return attente.length?attente[0]:null;
+  }
+  // === SWIPE TO DELETE ===
+  let swipeStart=null,swipeId=null;
+  function onCardTouchStart(e,id){
+    swipeStart=e.touches[0].clientX; swipeId=id;
+  }
+  function onCardTouchMove(e,id){
+    if(!swipeStart || id!==swipeId)return;
+    let shift=e.touches[0].clientX-swipeStart;
+    if(Math.abs(shift)>72){
+      // Confirm deletion
+      swipeStart=null;swipeId=null;
+      openDeleteModal(id);
+    }
+  }
+  function openDeleteModal(id){
+    state.modal={type:"delete",sessionId:id};
+    render();
+  }
+  function deleteSession(id){
+    // Remove session from plan
+    state.plan=state.plan.filter(s=>s.id!==id);
+    lsSet("plan",state.plan);
+    state.modal=null; render();
+  }
+  // ==== Valid Session (modal logic) ===
+  function openValidateModal(sess,mode="session"){
+    state.modal={type:mode,session:sess,fields:{
+      distance: sess.distance_reelle||sess.distance_prevue,
+      allure: sess.allure_reelle||sess.allure_prevue,
+      temps: sess.temps_reels||sess.temps_prevu,
+      date: sess.date_realisee||(new Date().toISOString().slice(0,10))
+    },locked:{}};
+    render();
+  }
+  // --- Calculateur Allure dynamique
+  function updateModalCalc(field,val){
+    let f=state.modal.fields;
+    f[field]=val;
+    // Si 2 sur 3 -> calcule la 3ème
+    let d=Number(f.distance),a=String(f.allure),t=f.temps;
+    let filled=["distance","allure","temps"].filter(x=>f[x]!=null && f[x]!=="");
+    state.modal.locked={};
+    if(filled.length>=2){
+      if(field==="distance"){
+        if(f.allure!==""){
+          let sec=distanceAllureToSeconds(d,a);
+          f.temps=secondsToHHMMSS(sec);
+          state.modal.locked={temps:true};
+        }else if(f.temps!==""){
+          f.allure=secondsToAllure(d,hhmmssToSeconds(f.temps));
+          state.modal.locked={allure:true};
         }
-        const advices = [
-            "Boisson maison : 1L d'eau + 4 cuillères de sirop d'érable + 1 pincée de sel.", "Évitez les noix et amandes pendant la course, le gras bloque la digestion.",
-            "Une gourde de compote apporte 20-30g de glucides, idéal pour 45 min.", "2 dattes Medjool apportent autant d'énergie qu'un gel industriel.",
-            "Buvez 2 à 3 gorgées toutes les 15-20 minutes, n'attendez pas la soif.", "Une journée de rando remplace votre sortie longue du week-end.",
-            "Utilisez une petite fiole souple pour le sirop d'érable pour garder le sac propre.", "Le sirop d'érable contient du potassium et du magnésium contre les crampes.",
-            "Testez vos repas lors des sorties longues, jamais le jour J.", "Après la course, mangez des amandes pour réparer les muscles."
-        ];
+      }
+      else if(field==="allure"){
+        if(f.distance!==""){
+          let sec=distanceAllureToSeconds(d,a);
+          f.temps=secondsToHHMMSS(sec);
+          state.modal.locked={temps:true};
+        } else if(f.temps!==""){
+          f.distance=secondsDistanceFromAllure(a,hhmmssToSeconds(f.temps));
+          state.modal.locked={distance:true};
+        }
+      }
+      else if(field==="temps"){
+        if(f.distance!==""){
+          f.allure=secondsToAllure(d,hhmmssToSeconds(f.temps));
+          state.modal.locked={allure:true};
+        } else if(f.allure!==""){
+          f.distance=secondsDistanceFromAllure(a,hhmmssToSeconds(f.temps));
+          state.modal.locked={distance:true};
+        }
+      }
+    }
+    render();
+  }
+  // --- Save session as valid ---
+  function validateSession(id,fields,mode="session"){
+    let sessIdx=state.plan.findIndex(s=>s.id===id);
+    if(sessIdx<0 && mode.startsWith("joker")){
+      // Joker : ajout
+      let sType=(mode==="joker-velo")?"Vélo":(mode==="joker-trail")?"Trail":"Randonnée";
+      let joker = {
+        id:"joker_"+Date.now().toString(36)+"_"+Math.floor(Math.random()*9999),
+        semaine:null,
+        type:"Joker "+sType,
+        distance_prevue:null,
+        allure_prevue:null,
+        temps_prevu:null,
+        statut:"valide",
+        date_realisee:fields.date,
+        distance_reelle:fields.distance,
+        allure_reelle:fields.allure,
+        temps_reels:fields.temps,
+        date:fields.date
+      }
+      state.plan.push(joker);
+      lsSet("plan",state.plan);
+      state.modal=null; render();
+      return true;
+    }
+    if(sessIdx<0)return false;
+    let s=state.plan[sessIdx];
+    s.statut="valide";
+    s.date_realisee=fields.date;
+    s.distance_reelle=fields.distance;
+    s.allure_reelle=fields.allure;
+    s.temps_reels=fields.temps;
+    lsSet("plan",state.plan);
+    state.modal=null; render();
+    return true;
+  }
+  // === JOKER BAR ===
+  function openJokerModal(type){
+    state.modal={type:"joker-"+type,fields:{
+      distance:"",allure:"",temps:"",date:new Date().toISOString().slice(0,10)
+    },locked:{}};
+    render();
+  }
+  // === Timeline scroll auto logic ===
+  function scrollToNextSession(){
+    setTimeout(()=>{
+      let el=document.querySelector('.timeline-list');
+      if(!el)return;
+      // Find .session-card:not(.valid):first
+      let orange=el.querySelectorAll(".session-card:not(.valid)");
+      if(orange.length>0){
+        orange[0].scrollIntoView({block:'center',behavior:'smooth'});
+      }else{
+        // Scroll to the last green (in history)
+        let greens=el.querySelectorAll(".session-card.valid");
+        if(greens.length>0) greens[greens.length-1].scrollIntoView({block:'center',behavior:'smooth'});
+      }
+    },520);
+  }
+  // === NUTRITION ===
+  function openEvalModal(ingr){
+    state.modal={type:"nutri-eval",ingr,eval:{...ingr.eval}};
+    render();
+  }
+  function setNutriAdd(val){
+    state.nutriAddVal=val;
+    render();
+  }
+  function addNutriIngredient(){
+    let name=state.nutriAddVal.trim();
+    if(name.length<2) return;
+    let added=addIngredient(name);
+    state.nutriAddVal="";
+    render();
+  }
+  // ========================= RENDER ============================
+  // --- Main render ---
+  function render(){
+    document.body.className=state.theme;
+    let app=document.getElementById("app");
+    app.innerHTML=`
+    <div class="header">
+      <div>
+        <span class="header-title">🏅 Plan Marathon & Trail 2026</span>
+        <button class="theme-switch" onclick="switchTheme()">${state.theme==="dark"?"🌙":"☀️"}</button>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-btn ${state.tab==="timeline"?"active":""}" onclick="switchTab('timeline')">Flux</button>
+        <button class="tab-btn ${state.tab==="nutrition"?"active":""}" onclick="switchTab('nutrition')">Nutrition & Conseils</button>
+      </div>
+    </div>
+    ${state.tab==="timeline"?renderTimeline():renderNutrition()}
+    <div class="joker-bar">
+      <button class="joker-btn" onclick="openJokerModal('velo')"><span>🚴‍♂️</span> + Joker Vélo</button>
+      <button class="joker-btn" onclick="openJokerModal('trail')"><span>🌲</span> + Joker Trail</button>
+      <button class="joker-btn" onclick="openJokerModal('rando')"><span>🥾</span> + Joker Rando</button>
+    </div>
+    ${state.modal?renderModal():""}
+    `;
+    window.switchTheme=switchTheme;
+    window.switchTab=switchTab;
+    window.openJokerModal=openJokerModal;
+    window.openDeleteModal=openDeleteModal;
+    window.openValidateModal=openValidateModal;
+    window.deleteSession=deleteSession;
+    window.validateSession=validateSession;
+    window.updateModalCalc=updateModalCalc;
+    window.openEvalModal=openEvalModal;
+    window.deleteIngredient=deleteIngredient;
+    window.setNutriAdd=setNutriAdd;
+    window.addNutriIngredient=addNutriIngredient;
+    // Nutri : eval action local
+    window.evalSliderChange=evalSliderChange;
+    window.saveNutriEval=saveNutriEval;
+    window.cancelNutriEval=cancelNutriEval;
+    window.starRatingClick=starRatingClick;
+    // Scroll to auto next/last session
+    if(state.tab==="timeline") scrollToNextSession();
+  }
+  function switchTab(tab){
+    state.tab=tab;
+    if(tab==="nutrition") state.adviceIdx=Math.floor(Math.random()*nutriTips.length);
+    render();
+  }
+  function switchTheme(){
+    state.theme= state.theme==="dark"?"light":"dark";
+    lsSet("theme",state.theme); render();
+  }
+  // --- Timeline (flux) ---
+  function renderTimeline(){
+    let {valid,attente}=getSessions();
+    // Valid history: most recent at bottom
+    return `
+    <div class="timeline-container">
+      <div class="timeline-list">
+        ${valid.map(renderSessionCard).join("")}
+        ${attente.map(renderSessionCard).join("")}
+      </div>
+    </div>
+    `;
+  }
+  function sessionIcon(type){
+    return `<div class="session-icon">${typeIcon[type]||(type.match(/Joker/)?'⭐':'🔸')}</div>`;
+  }
+  function renderSessionCard(sess){
+    let isValid=sess.statut==="valide";
+    let statusClass= isValid?"valid":"";
+    let dateText= isValid?dateFormat(sess.date_realisee):dateFormat(sess.date);
+    let deleteBtn=(isValid?"":"<button class='delete-btn' onclick='openDeleteModal(\""+sess.id+"\")' title='Supprimer'><span>✖</span></button>");
+    let km = (isValid?sess.distance_reelle:sess.distance_prevue);
+    let all = (isValid?sess.allure_reelle:sess.allure_prevue);
+    let tm = (isValid?sess.temps_reels:sess.temps_prevu);
+    let labelType = sess.type.replace(/Joker /,"");
+    return `<div class="session-card ${statusClass}" 
+      ontouchstart="onCardTouchStart(event,'${sess.id}')" 
+      ontouchmove="onCardTouchMove(event,'${sess.id}')"
+      onclick="openValidateModal(${encodeSession(sess)},'${sess.type.startsWith('Joker')?'joker':'session'}')">
+      ${sessionIcon(sess.type)}
+      <div class="card-details">
+        <div class="session-type">${labelType}</div>
+        <div class="session-info">
+          ${km?'<b>'+Math.round(km*100)/100+' km</b>':''}
+          ${all ? ' · <span><b>'+all+'</b> min/km</span>' : ''}
+          ${tm ? ' · <span><b>'+tm+'</b> min</span>' : ''}
+        </div>
+        <div class="session-meta">
+          ${isValid?"✓ Confirmée":"🔜 À faire"}
+        </div>
+        <div class="session-date">${dateText}</div>
+      </div>
+      ${deleteBtn}
+    </div>`;
+  }
+  function encodeSession(sess){
+    return JSON.stringify(sess).replace(/"/g,"&quot;");
+  }
+  // --- Modal: Validation/Calculateur intelligent ---
+  function renderModal(){
+    if(!state.modal) return "";
+    if(state.modal.type==="delete") {
+      // Confirmation delete
+      return `<div class="modal-backdrop" onclick="cancelModal(event)">
+        <div class="modal-window">
+          <div class="modal-title">Supprimer cette séance ?</div>
+          <div>Cette action est irréversible.</div>
+          <div class="modal-actions">
+            <button class="modal-btn delete" onclick="deleteSession('${state.modal.sessionId}')">Supprimer</button>
+            <button class="modal-btn cancel" onclick="cancelModal(event)">Annuler</button>
+          </div>
+        </div>
+      </div>`;
+    }
+    // Validation: session/joker
+    let m=state.modal;
+    let fields=m.fields;
+    let locked=m.locked||{};
+    let title = m.type.startsWith('joker') ? "Validation Joker "+m.type.split('-')[1] : "Validation séance";
+    let formFields=`
+    <div class="modal-form">
+      <div class="modal-field">
+        <label>Distance (km)</label>
+        <input type="number" min="0" step="0.1" ${locked.distance?"readonly":""} value="${fields.distance||""}" onchange="updateModalCalc('distance',this.value)">
+      </div>
+      <div class="modal-field">
+        <label>Allure (min/km)</label>
+        <input type="text" maxlength="6" ${locked.allure?"readonly":""} value="${fields.allure||""}" onchange="updateModalCalc('allure',this.value)">
+      </div>
+      <div class="modal-field">
+        <label>Temps (hh:mm:ss)</label>
+        <input type="text" maxlength="8" ${locked.temps?"readonly":""} value="${fields.temps||""}" onchange="updateModalCalc('temps',this.value)">
+      </div>
+      <div class="modal-field">
+        <label>Date réalisée</label>
+        <input type="date" value="${fields.date||""}" onchange="updateModalCalc('date',this.value)">
+      </div>
+    </div>
+    `;
+    return `<div class="modal-backdrop" onclick="cancelModal(event)">
+      <form class="modal-window" onclick="event.stopPropagation();return false;" onsubmit="return false">
+        <div class="modal-title">${title}</div>
+        ${formFields}
+        <div class="modal-actions">
+          <button class="modal-btn ${m.type.startsWith('joker')?'joker':''}" onclick="validateSession('${m.session?.id||""}',state.modal.fields,'${m.type}')">Valider</button>
+          <button class="modal-btn cancel" onclick="cancelModal(event)">Annuler</button>
+        </div>
+      </form>
+    </div>`;
+  }
+  function cancelModal(ev){
+    if(ev && ev.target.classList.contains("modal-backdrop")){
+      state.modal=null; render();
+    }
+  }
+  // --- Nutrition page ---
+  function renderNutrition(){
+    let ingr=state.ingredients;
+    return `
+    <div class="nutrition-page">
+      <div class="nutri-banner"><span>🧠 Conseil du jour&nbsp;:</span> ${nutriTips[state.adviceIdx]}</div>
+      <div class="nutri-ing-list">
+        ${ingr.map(renderNutriIngredient).join("")}
+      </div>
+      <div class="nutri-add-card">
+        <input class="nutri-add-input" type="text" value="${state.nutriAddVal||""}" placeholder="Ajouter un ingrédient..." 
+          onchange="setNutriAdd(this.value)" 
+          onkeyup="if(event.key==='Enter')addNutriIngredient()">
+        <button class="nutri-add-btn" onclick="addNutriIngredient()">Ajouter & Évaluer</button>
+      </div>
+    </div>
+    ${state.modal&&state.modal.type==="nutri-eval"?renderNutriEvalModal():""}
+    `;
+  }
+  function renderNutriIngredient(ingr){
+    // Star rating
+    let stars=starRatingRender(ingr.rating||3,5);
+    // Edit btn
+    let editBtn=`<button class='edit-rating-btn' onclick="openEvalModal(${encodeSession(ingr)})">✍️</button>`;
+    // Delete
+    let delBtn= ingr.name!=="Compote" && ingr.name!=="Sirop d'Érable" && ingr.name!=="Dattes" && ingr.name!=="Abricots secs"
+      ? `<button class='edit-rating-btn' onclick="deleteIngredient('${ingr.name}')">🗑️</button>` : "";
+    return `<div class="nutri-ingr-card">
+      <div class="nutri-ingr-name">${ingr.img||'🍏'} ${ingr.name}</div>
+      <div class="star-rating">${stars} ${editBtn}${delBtn}</div>
+    </div>`;
+  }
+  function starRatingRender(val,max){
+    let s="";
+    for(let i=1;i<=max;i++)
+      s+=`<span class="star ${val>=i?'selected':''}" onclick="starRatingClick(${i})">${val>=i?'★':'☆'}</span>`;
+    return s;
+  }
+  function starRatingClick(val){
+    // Edit in modal
+    if(state.modal && state.modal.type==="nutri-eval"){
+      let e=state.modal.eval||{};
+      // 3 critères align
+      let newEval={manger:val,digerer:val,energie:val};
+      state.modal.eval=newEval;
+      render();
+    }
+  }
+  function renderNutriEvalModal(){
+    let m=state.modal;
+    let ingr=m.ingr;
+    let eval=m.eval;
+    // Sliders
+    return `<div class="modal-backdrop" onclick="cancelNutriEval(event)">
+      <div class="modal-window nutri-eval-modal">
+        <div class="modal-title">Évaluer : ${ingr.name}</div>
+        <div class="nutri-eval-section">
+          <div class="eval-field">
+            <div class="eval-label">Facile à manger</div>
+            <div class="eval-slider-group">
+              <input class="eval-slider" type="range" min="1" max="5" value="${eval.manger||3}" onchange="evalSliderChange('manger',this.value)">
+              <span>${eval.manger||3}</span>
+            </div>
+          </div>
+          <div class="eval-field">
+            <div class="eval-label">Facile à digérer</div>
+            <div class="eval-slider-group">
+              <input class="eval-slider" type="range" min="1" max="5" value="${eval.digerer||3}" onchange="evalSliderChange('digerer',this.value)">
+              <span>${eval.digerer||3}</span>
+            </div>
+          </div>
+          <div class="eval-field">
+            <div class="eval-label">Effet nutritif / énergie</div>
+            <div class="eval-slider-group">
+              <input class="eval-slider" type="range" min="1" max="5" value="${eval.energie||3}" onchange="evalSliderChange('energie',this.value)">
+              <span>${eval.energie||3}</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-btn" onclick="saveNutriEval()">Enregistrer</button>
+          <button class="modal-btn cancel" onclick="cancelNutriEval(event)">Annuler</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  function evalSliderChange(field,val){
+    if(state.modal && state.modal.type==="nutri-eval"){
+      state.modal.eval[field]=Number(val);
+      render();
+    }
+  }
+  function saveNutriEval(){
+    if(state.modal && state.modal.type==="nutri-eval"){
+      updateIngredientEval(state.modal.ingr.name,state.modal.eval);
+      state.modal=null; render();
+    }
+  }
+  function cancelNutriEval(ev){
+    if(ev && ev.target.classList.contains("modal-backdrop")){
+      state.modal=null; render();
+    }
+  }
+  /* ==== UTILS ==== */
+  function dateFormat(dt){
+    if(!dt)return "-";
+    let d=new Date(dt);
+    return d.toLocaleDateString('fr-FR',{weekday:"short",year:"numeric",month:"short",day:"numeric"});
+  }
+  function hhmmssToSeconds(str){
+    if(!str)return 0;
+    let parts=str.split(":");
+    let h=parseInt(parts[0]||0),m=parseInt(parts[1]||0),s=parseInt(parts[2]||0);
+    return h*3600+m*60+s;
+  }
+  function secondsToHHMMSS(secs){
+    secs=Math.round(secs);
+    let h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),s=secs%60;
+    if(h>0) return [h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+    else return [m,s].map(x=>String(x).padStart(2,"0")).join(":");
+  }
+  function distanceAllureToSeconds(distance,allure){
+    // allure: min/km
+    if(typeof allure==="string" && allure.match(/:/)){
+      let [min,sec]=allure.split(":").map(x=>parseInt(x));
+      return distance*(min*60+sec);
+    }
+    let v=parseFloat(allure)||0;
+    return distance * v * 60;
+  }
+  function secondsToAllure(distance,seconds){
+    // seconds/distance = min/km (format mm:ss)
+    if(distance<0.001) return "0:00";
+    let per = seconds/distance;
+    let min = Math.floor(per/60);
+    let sec = Math.round(per%60);
+    return min+":"+String(sec).padStart(2,"0");
+  }
+  function secondsDistanceFromAllure(allure,seconds){
+    // min/km -> total distance
+    let perKm=hhmmssToSeconds(allure);
+    if(perKm<1 && allure.match(/:/)){
+      let [min,sec]=allure.split(":").map(x=>parseInt(x));
+      perKm=min*60+sec;
+    }else perKm=parseFloat(allure)*60;
+    if(perKm<1)return 0;
+    return seconds/perKm;
+  }
+  // --- Touch events (for swipe) ---
+  window.onCardTouchStart=onCardTouchStart;
+  window.onCardTouchMove=onCardTouchMove;
+  // ==== START ====
+  render();
+  // Scroll auto when refreshing or switching (to show next session or latest valid)
+  // ===============================
+  </script>
+</body>
+</html>
